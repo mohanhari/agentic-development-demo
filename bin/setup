@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Installs gems and npm packages, creates the database and loads demo data.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== Installing gems =="
+bundle install
+
+echo "== Preparing database =="
+bin/rails db:prepare
+bin/rails db:seed
+
+echo "== Installing frontend packages =="
+(cd frontend && npm install)
+
+echo "== Done. Run bin/dev to start the app. =="

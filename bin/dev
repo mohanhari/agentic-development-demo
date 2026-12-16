@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Starts the Rails API on :3000 and the React dev server on :5173.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bin/rails server -p 3000 &
+RAILS_PID=$!
+trap 'kill $RAILS_PID 2>/dev/null' EXIT
+
+cd frontend && npm run dev

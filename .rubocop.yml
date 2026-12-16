@@ -1,0 +1,11 @@
+inherit_gem:
+  rubocop-rails-omakase: rubocop.yml
+
+AllCops:
+  Exclude:
+    - "frontend/**/*"
+    - "node_modules/**/*"
+    - "db/schema.rb"
+    - "bin/*"
+    - "tmp/**/*"
+    - "vendor/**/*"
