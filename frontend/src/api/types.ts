@@ -14,6 +14,7 @@ export type Project = {
   description: string | null;
   owner: UserSummary;
   created_at: string;
+  archived_at: string | null;
   open_tasks_count?: number;
   tasks?: Task[];
 };

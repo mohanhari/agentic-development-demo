@@ -142,3 +142,16 @@ select {
   color: #1f6f66;
   font-weight: 600;
 }
+
+.secondary {
+  padding: 6px 14px;
+  border-radius: 6px;
+  border: 1px solid #c9c3b6;
+  background: #fff;
+  color: #1d2129;
+  cursor: pointer;
+}
+.secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

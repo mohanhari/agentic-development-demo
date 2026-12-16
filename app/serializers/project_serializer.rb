@@ -11,7 +11,8 @@ class ProjectSerializer
       name: project.name,
       description: project.description,
       owner: { id: project.owner.id, name: project.owner.name },
-      created_at: project.created_at
+      created_at: project.created_at,
+      archived_at: project.archived_at
     }
     data[:open_tasks_count] = open_tasks_count unless open_tasks_count.nil?
     if include_tasks

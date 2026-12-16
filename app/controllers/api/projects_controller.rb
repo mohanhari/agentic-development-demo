@@ -1,9 +1,11 @@
 module Api
   class ProjectsController < BaseController
     # GET /api/projects
+    # Archived projects are hidden unless ?include_archived=true.
     def index
       authorize Project
       projects = policy_scope(Project).includes(:owner).order(:name)
+      projects = projects.active unless include_archived?
       open_counts = Task.incomplete.where(project_id: projects.select(:id)).group(:project_id).count
 
       render json: projects.map { |project|
@@ -31,7 +33,21 @@ module Api
       end
     end
 
+    # PATCH /api/projects/:id/archive
+    def archive
+      project = Project.find(params[:id])
+      authorize project
+
+      Projects::ArchiveProject.call(project: project)
+
+      render json: ProjectSerializer.new(project).as_json
+    end
+
     private
+
+    def include_archived?
+      ActiveModel::Type::Boolean.new.cast(params[:include_archived]) == true
+    end
 
     def project_params
       params.expect(project: %i[ name description ])

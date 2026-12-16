@@ -8,13 +8,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_12_01_000003) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_16_000001) do
   create_table "projects", force: :cascade do |t|
     t.string "name", null: false
     t.text "description"
     t.integer "owner_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "archived_at"
+    t.index ["archived_at"], name: "index_projects_on_archived_at"
     t.index ["owner_id"], name: "index_projects_on_owner_id"
   end
 

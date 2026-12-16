@@ -6,6 +6,7 @@ class ProjectPolicy < ApplicationPolicy
 
   # Only the owner can change a project.
   def update? = record.owned_by?(user)
+  def archive? = record.owned_by?(user)
 
   class Scope < ApplicationPolicy::Scope
     def resolve

@@ -18,6 +18,7 @@ export function buildProject(overrides: Partial<Project> = {}): Project {
     description: "New marketing site",
     owner: { id: 1, name: "Asha" },
     created_at: "2026-12-01T10:00:00Z",
+    archived_at: null,
     open_tasks_count: 1,
     tasks: [buildTask()],
     ...overrides,
