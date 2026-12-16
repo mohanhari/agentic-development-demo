@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# PostToolUse hook: formats the file the agent just edited.
+# It never blocks; a formatter problem shouldn't stop the agent.
+
+file=$(jq -r '.tool_input.file_path // empty')
+if [ -z "$file" ] || [ ! -f "$file" ]; then
+  exit 0
+fi
+
+cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
+
+case "$file" in
+  *.rb)
+    bin/rubocop -A --force-exclusion --format quiet "$file" >/dev/null 2>&1 || true
+    ;;
+  */frontend/*.ts|*/frontend/*.tsx|*/frontend/*.css|*/frontend/*.json)
+    (cd frontend && npx --no-install prettier --write --log-level warn "$file") >/dev/null 2>&1 || true
+    ;;
+esac
+
+exit 0
